@@ -415,6 +415,36 @@ app.controller('dwellerController', function ($scope) {
     alert("Cleared Emergency on all rooms!");
   };
 
+  $scope.reviveAll = function() {
+    var sum2 = Object.keys($scope.save.vault.rooms).length;
+    for (i = 0; i < sum2; i++) {
+      $scope.save.vault.rooms[i].dwellers = $scope.save.vault.rooms[i].dwellers.concat($scope.save.vault.rooms[i].deadDwellers);
+
+      var sum3 = Object.keys($scope.save.dwellers.dwellers).length;
+      for (j = 0; j < sum3; j++) {
+        $scope.save.dwellers.dwellers[j].health.permaDeath = false;
+        $scope.save.dwellers.dwellers[j].deathTime = -1;
+        $scope.save.dwellers.dwellers[j].sawIncident = false;
+        if ($scope.save.vault.rooms[i].dwellers.includes($scope.save.dwellers.dwellers[j].serializeId)) {
+          $scope.save.dwellers.dwellers[j].savedRoom = $scope.save.vault.rooms[i].deserializeID;
+          $scope.save.dwellers.dwellers[j].health.healthValue = 1;
+        }
+
+        if (Object.keys($scope.save.happinessManager).includes("room" + $scope.save.vault.rooms[i].deserializeID)) {
+          $scope.save.happinessManager["room" + $scope.save.vault.rooms[i].deserializeID] = $scope.save.happinessManager["room" + $scope.save.vault.rooms[i].deserializeID].filter(entry => entry.type !== -5);
+        }
+      }
+    }
+
+    var sum2 = Object.keys($scope.save.vault.wasteland.teams);
+    for (i = 0; i < sum2; i++) {
+      if ($scope.save.vault.wasteland.teams[i].status == "Dead") {
+        $scope.save.vault.wasteland.teams[i].status = "ReturningToVault";
+      }
+    }
+    alert("Revived all dead Dwellers!");
+  };
+
   $scope.acceptdwellersWaiting = function () {
     $scope.save.dwellerSpawner.dwellersWaiting = [];
     alert("Accepted all Dwellers that was Waiting!");

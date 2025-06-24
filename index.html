@@ -186,6 +186,13 @@ Copyright (C) 2017
 
           <div class="form-group row">
             <div class="col-sm-4">
+              <label>Revive All Dead Dwellers</label><br />
+              <button type="button" class="btn btn-primary" ng-click="reviveAll()">Activate</button>
+            </div>
+          </div>
+
+          <div class="form-group row">
+            <div class="col-sm-4">
               <label>Save app Version:</label><label ng-bind="save.appVersion"></label>
             </div>
           </div>
@@ -194,8 +201,6 @@ Copyright (C) 2017
 
       </div>
     </div>
-
-
 
     <div class="row box" ng-show="section == 'dwellers'">
       <div class="dwellers list-group col-sm-4">
@@ -508,7 +513,6 @@ Copyright (C) 2017
     </div>
 
     <div class="row tabs">
-      <a href="" class="tab">Fallout Shelter - Save Editor</a>
       <a href="" ng-hide="!save.dwellers" class="tab" ng-click="section = 'vault'"
         ng-class="{ 'active': section == 'vault' }">Vault {{ save.vault.VaultName }}<small></small></a>
       <a href="" ng-hide="!save.dwellers" class="tab" ng-click="section = 'dwellers'"
